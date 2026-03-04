@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>আমার ব্যক্তিগত ওয়েবসাইট</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a0f;color:#e8e8f0;font-family:'Noto Sans Bengali','Segoe UI',sans-serif;overflow-x:hidden}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeIn 0.4s ease forwards}
+.nav-btn:hover{color:#e8e8f0!important;background:rgba(255,255,255,0.04)!important}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(124,58,237,0.4)!important}
+.blog-card:hover{transform:translateY(-3px);border-color:rgba(167,139,250,0.25)!important}
+.gallery-item img{transition:transform 0.3s}
+.gallery-item:hover img{transform:scale(1.06)}
+.gallery-item:hover .g-overlay{opacity:1!important}
+.gallery-thumb:hover .g-prev-overlay{opacity:1!important}
+.stat-card:hover{transform:translateY(-3px)}
+.chip:hover{background:rgba(255,255,255,0.15)!important}
+.form-input:focus{border-color:rgba(167,139,250,0.5)!important;outline:none}
+.icon-btn:hover{background:rgba(255,255,255,0.1)!important}
+.social-link:hover{border-color:rgba(167,139,250,0.4)!important}
+::-webkit-scrollbar{width:6px;background:#0a0a0f}
+::-webkit-scrollbar-thumb{background:#2a2a3a;border-radius:3px}
+input,textarea,select{font-family:inherit}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect } = React;
+const MOODS = ["😊","😎","🤔","😴","💪","🎉","😤","🥰"];
+const COLORS = ["#ff6b6b","#feca57","#48dbfb","#ff9ff3","#54a0ff","#7c3aed","#01abc2","#10ac84"];
+
+const initData = {
+  profile:{name:"আপনার নাম",title:"Software Developer & Creative Thinker",bio:"আমি একজন passionate developer যিনি নতুন প্রযুক্তি শিখতে ভালোবাসেন। কোড লেখা, গান শোনা এবং নতুন জায়গা explore করা আমার শখ।",email:"email@example.com",phone:"+880 1XXXXXXXXX",location:"ঢাকা, বাংলাদেশ",avatar:"",social:{github:"#",linkedin:"#",twitter:"#"}},
+  blogs:[{id:1,title:"আমার প্রথম ব্লগ পোস্ট",content:"এটি আমার প্রথম ব্লগ পোস্ট। এখানে আমি আমার জীবনের গল্প, অভিজ্ঞতা এবং চিন্তাভাবনা শেয়ার করবো। প্রতিদিনের ছোট ছোট মুহূর্তগুলো, নতুন কিছু শেখার আনন্দ, জীবনের চ্যালেঞ্জ মোকাবেলার অভিজ্ঞতা — সব কিছু এখানে থাকবে।",date:"2025-03-01",tags:["জীবন","অভিজ্ঞতা"],coverColor:"#7c3aed"},{id:2,title:"React দিয়ে ওয়েব ডেভেলপমেন্ট",content:"React একটি অসাধারণ JavaScript লাইব্রেরি। এটি ব্যবহার করে আমরা খুব সহজেই interactive UI তৈরি করতে পারি। Components, Props, State — এই তিনটি মূল ধারণা বুঝলেই React শেখা অনেক সহজ হয়ে যায়।",date:"2025-02-20",tags:["প্রযুক্তি","React"],coverColor:"#2563eb"}],
+  gallery:[{id:1,title:"পাহাড়ের চূড়া",description:"একটি অবিস্মরণীয় সূর্যোদয়",url:"https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500",date:"2025-02-15"},{id:2,title:"শহরের আলো",description:"রাতের ঢাকা",url:"https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=500",date:"2025-02-10"},{id:3,title:"প্রকৃতির রং",description:"সবুজের মাঝে",url:"https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=500",date:"2025-01-25"},{id:4,title:"সমুদ্র সৈকত",description:"কক্সবাজার",url:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500",date:"2025-01-10"}],
+  updates:[{id:1,date:"2025-03-05",tasks:[{text:"নতুন প্রজেক্ট শুরু করলাম",done:true},{text:"React শিখলাম",done:true},{text:"ব্যায়াম করলাম",done:false},{text:"বই পড়লাম",done:true}],mood:"😊",note:"আজকে একটি দারুণ দিন ছিল! অনেক কাজ করলাম।"},{id:2,date:"2025-03-04",tasks:[{text:"কোড রিভিউ করলাম",done:true},{text:"মিটিং ছিল",done:true},{text:"গান শুনলাম",done:true}],mood:"😎",note:"উৎপাদনশীল দিন।"}]
+};
+
+function App(){
+  const [page,setPage]=useState("home");
+  const [data,setData]=useState(initData);
+  const [sidebarOpen,setSidebarOpen]=useState(false);
+  const [selectedBlog,setSelectedBlog]=useState(null);
+  const [editProfile,setEditProfile]=useState(false);
+  const [showBlogForm,setShowBlogForm]=useState(false);
+  const [showGalleryForm,setShowGalleryForm]=useState(false);
+  const [showUpdateForm,setShowUpdateForm]=useState(false);
+  const [lightbox,setLightbox]=useState(null);
+
+  const nav=[{id:"home",icon:"⌂",label:"হোম"},{id:"profile",icon:"◉",label:"প্রোফাইল"},{id:"blog",icon:"✦",label:"ব্লগ"},{id:"gallery",icon:"◈",label:"গ্যালারি"},{id:"updates",icon:"◎",label:"আপডেট"}];
+
+  return(
+    <div style={{minHeight:"100vh",background:"#0a0a0f",color:"#e8e8f0"}}>
+      {/* Sidebar */}
+      <aside style={{position:"fixed",top:0,left:0,height:"100vh",width:"220px",background:"#0d0d16",borderRight:"1px solid rgba(255,255,255,0.06)",zIndex:100,padding:"24px 0",display:"flex",flexDirection:"column",transition:"transform 0.3s",transform:sidebarOpen?"translateX(0)":"translateX(-100%)"}}>
+        <div style={{display:"flex",alignItems:"center",gap:"10px",padding:"0 20px 24px",borderBottom:"1px solid rgba(255,255,255,0.06)",marginBottom:"8px"}}>
+          <span style={{fontSize:"22px",color:"#a78bfa"}}>✦</span>
+          <span style={{fontWeight:800,fontSize:"17px"}}>{data.profile.name.split(" ")[0]}</span>
+        </div>
+        {nav.map(n=>(
+          <button key={n.id} className="nav-btn" onClick={()=>{setPage(n.id);setSidebarOpen(false);setSelectedBlog(null);}} style={{display:"flex",alignItems:"center",gap:"12px",padding:"12px 20px",background:page===n.id?"rgba(167,139,250,0.08)":"transparent",border:"none",borderLeft:page===n.id?"3px solid #a78bfa":"3px solid transparent",color:page===n.id?"#e8e8f0":"#777",cursor:"pointer",fontSize:"14px",width:"100%",textAlign:"left",transition:"all 0.2s"}}>
+            <span style={{fontSize:"16px",width:"20px",textAlign:"center"}}>{n.icon}</span><span>{n.label}</span>
+          </button>
+        ))}
+        <div style={{marginTop:"auto",padding:"16px 20px",borderTop:"1px solid rgba(255,255,255,0.06)",fontSize:"11px",color:"#555"}}>Personal Website v1.0</div>
+      </aside>
+      {sidebarOpen&&<div style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.7)",zIndex:90}} onClick={()=>setSidebarOpen(false)}/>}
+      {lightbox&&(
+        <div style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.95)",zIndex:200,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:"20px"}} onClick={()=>setLightbox(null)}>
+          <button style={{position:"absolute",top:"20px",right:"20px",background:"transparent",border:"none",color:"#fff",cursor:"pointer",fontSize:"28px"}}>✕</button>
+          <img src={lightbox.url} alt={lightbox.title} style={{maxWidth:"90vw",maxHeight:"75vh",borderRadius:"12px",objectFit:"contain"}}/>
+          <div style={{marginTop:"16px",textAlign:"center",color:"#ccc"}}><strong style={{fontSize:"16px"}}>{lightbox.title}</strong>{lightbox.description&&<p style={{color:"#888",marginTop:"4px"}}>{lightbox.description}</p>}</div>
+        </div>
+      )}
+
+      {/* Header */}
+      <header style={{position:"sticky",top:0,height:"56px",background:"rgba(10,10,15,0.92)",backdropFilter:"blur(12px)",borderBottom:"1px solid rgba(255,255,255,0.06)",display:"flex",alignItems:"center",gap:"16px",padding:"0 20px",zIndex:80}}>
+        <button onClick={()=>setSidebarOpen(!sidebarOpen)} style={{width:"36px",height:"36px",display:"flex",flexDirection:"column",justifyContent:"center",gap:"5px",background:"transparent",border:"none",cursor:"pointer",padding:"4px"}}>
+          {[0,1,2].map(i=><span key={i} style={{height:"2px",background:"#aaa",borderRadius:"1px",transition:"all 0.2s",width:i===1&&sidebarOpen?"70%":"100%"}}/>)}
+        </button>
+        <span style={{fontWeight:600,fontSize:"16px",flex:1}}>{nav.find(n=>n.id===page)?.label}</span>
+        <span style={{width:"8px",height:"8px",background:"#4ade80",borderRadius:"50%",boxShadow:"0 0 8px #4ade80"}}/>
+        <span style={{fontSize:"11px",color:"#666"}}>Demo Mode</span>
+      </header>
+
+      <main style={{maxWidth:"900px",margin:"0 auto",padding:"0 16px 80px"}}>
+        {page==="home"&&<HomePage data={data} setPage={(p)=>{setPage(p);setSidebarOpen(false);}}/>}
+        {page==="profile"&&<ProfilePage data={data} setData={setData} editProfile={editProfile} setEditProfile={setEditProfile}/>}
+        {page==="blog"&&<BlogPage data={data} setData={setData} selectedBlog={selectedBlog} setSelectedBlog={setSelectedBlog} showForm={showBlogForm} setShowForm={setShowBlogForm}/>}
+        {page==="gallery"&&<GalleryPage data={data} setData={setData} lightbox={lightbox} setLightbox={setLightbox} showForm={showGalleryForm} setShowForm={setShowGalleryForm}/>}
+        {page==="updates"&&<UpdatesPage data={data} setData={setData} showForm={showUpdateForm} setShowForm={setShowUpdateForm}/>}
+      </main>
+    </div>
+  );
+}
+
+function HomePage({data,setPage}){
+  const {profile,blogs,gallery,updates}=data;
+  const latest=updates[0];
+  return(
+    <div style={{paddingTop:"24px"}} className="fade-in">
+      {/* Hero */}
+      <div style={{position:"relative",borderRadius:"20px",overflow:"hidden",background:"linear-gradient(135deg,#1a1a2e,#16213e,#0f3460)",padding:"48px 32px",marginBottom:"24px",textAlign:"center"}}>
+        <div style={{position:"absolute",top:"-40%",left:"50%",transform:"translateX(-50%)",width:"400px",height:"400px",background:"radial-gradient(circle,rgba(167,139,250,0.15),transparent 70%)",pointerEvents:"none"}}/>
+        <div style={{position:"relative",zIndex:1}}>
+          <div style={{width:"88px",height:"88px",borderRadius:"50%",background:"linear-gradient(135deg,#a78bfa,#60a5fa)",margin:"0 auto 16px",display:"flex",alignItems:"center",justifyContent:"center",fontSize:"40px",border:"3px solid rgba(167,139,250,0.3)"}}>
+            {profile.avatar?<img src={profile.avatar} style={{width:"100%",height:"100%",objectFit:"cover",borderRadius:"50%"}}/>:"🧑‍💻"}
+          </div>
+          <h1 style={{fontSize:"28px",fontWeight:800,marginBottom:"6px",letterSpacing:"-0.5px"}}>{profile.name}</h1>
+          <p style={{color:"#a78bfa",fontSize:"13px",marginBottom:"12px",letterSpacing:"1px",textTransform:"uppercase"}}>{profile.title}</p>
+          <p style={{color:"#aaa",fontSize:"14px",lineHeight:"1.7",maxWidth:"500px",margin:"0 auto 20px"}}>{profile.bio}</p>
+          <div style={{display:"flex",gap:"10px",justifyContent:"center",flexWrap:"wrap"}}>
+            {Object.entries(profile.social||{}).map(([k,v])=><a key={k} href={v} className="chip" style={{padding:"6px 16px",background:"rgba(255,255,255,0.08)",borderRadius:"20px",color:"#ccc",textDecoration:"none",fontSize:"13px",border:"1px solid rgba(255,255,255,0.1)",transition:"all 0.2s",textTransform:"capitalize"}}>{k}</a>)}
+          </div>
+        </div>
+      </div>
+
+      {/* Stats */}
+      <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:"12px",marginBottom:"24px"}}>
+        {[{num:blogs.length,label:"ব্লগ",icon:"✦"},{num:gallery.length,label:"ছবি",icon:"◈"},{num:updates.length,label:"আপডেট",icon:"◎"},{num:updates.reduce((a,u)=>a+(u.tasks?.filter(t=>t.done).length||0),0),label:"কাজ ✓",icon:"★"}].map((s,i)=>(
+          <div key={i} className="stat-card" style={{background:"#0f0f18",border:"1px solid rgba(255,255,255,0.06)",borderRadius:"14px",padding:"16px 12px",textAlign:"center",transition:"transform 0.2s,box-shadow 0.2s",cursor:"default"}}>
+            <div style={{fontSize:"18px",color:"#a78bfa",marginBottom:"4px"}}>{s.icon}</div>
+            <div style={{fontSize:"26px",fontWeight:800}}>{s.num}</div>
+            <div style={{fontSize:"11px",color:"#555",textTransform:"uppercase",letterSpacing:"0.5px",marginTop:"2px"}}>{s.label}</div>
+          </div>
+        ))}
+      </div>
+
+      {/* Grid */}
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"16px",marginBottom:"24px"}}>
+        <div style={{background:"#0f0f18",border:"1px solid rgba(255,255,255,0.06)",borderRadius:"16px",padding:"20px"}}>
+          <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:"16px"}}>
+            <span style={{fontWeight:700,fontSize:"15px"}}>সাম্প্রতিক ব্লগ</span>
+            <button onClick={()=>setPage("blog")} style={{background:"transparent",border:"none",color:"#a78bfa",cursor:"pointer",fontSize:"13px"}}>সব →</button>
+          </div>
+          {blogs.slice(0,2).map(b=>(
+            <div key={b.id} style={{padding:"12px 16px",background:"rgba(255,255,255,0.03)",borderRadius:"10px",marginBottom:"10px",borderLeft:`4px solid ${b.coverColor||"#7c3aed"}`}}>
+              <div style={{fontSize:"11px",color:"#555",marginBottom:"4px"}}>{b.date}</div>
+              <div style={{fontWeight:600,fontSize:"14px",marginBottom:"4px"}}>{b.title}</div>
+              <div style={{fontSize:"13px",color:"#777",lineHeight:"1.5"}}>{b.content?.substring(0,70)}...</div>
+            </div>
+          ))}
+        </div>
+        <div style={{background:"#0f0f18",border:"1px solid rgba(255,255,255,0.06)",borderRadius:"16px",padding:"20px"}}>
+          <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:"16px"}}>
+            <span style={{fontWeight:700,fontSize:"15px"}}>আজকের আপডেট</span>
+            <button onClick={()=>setPage("updates")} style={{background:"transparent",border:"none",color:"#a78bfa",cursor:"pointer",fontSize:"13px"}}>সব →</button>
+          </div>
+          {latest&&(
+            <div style={{background:"rgba(255,255,255,0.03)",borderRadius:"10px",padding:"14px"}}>
+              <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:"10px"}}>
+                <span style={{fontSize:"24px"}}>{latest.mood}</span>
+                <span style={{fontSize:"11px",color:"#555"}}>{latest.date}</span>
+              </div>
+              {latest.tasks?.map((t,i)=>(
+                <div key={i} style={{display:"flex",alignItems:"center",gap:"8px",padding:"5px 0"}}>
+                  <span style={{fontSize:"12px",color:t.done?"#a78bfa":"#555",width:"16px"}}>{t.done?"✓":"○"}</span>
+                  <span style={{fontSize:"13px",color:"#ccc",textDecoration:t.done?"line-through":"none",opacity:t.done?0.6:1}}>{t.text}</span>
+                </div>
+              ))}
+              {latest.note&&<p style={{fontStyle:"italic",color:"#777",fontSize:"12px",marginTop:"10px",borderTop:"1px solid rgba(255,255,255,0.06)",paddingTop:"10px"}}>"{latest.note}"</p>}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Gallery preview */}
+      <div style={{background:"#0f0f18",border:"1px solid rgba(255,255,255,0.06)",borderRadius:"16px",padding:"20px"}}>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:"16px"}}>
+          <span style={{fontWeight:700,fontSize:"15px"}}>গ্যালারি</span>
+          <button onClick={()=>setPage("gallery")} style={{background:"transparent",border:"none",color:"#a78bfa",cursor:"pointer",fontSize:"13px"}}>সব →</button>
+        </div>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:"8px"}}>
+          {gallery.slice(0,4).map(g=>(
+            <div key={g.id} className="gallery-thumb" style={{position:"relative",borderRadius:"10px",overflow:"hidden",aspectRatio:"1",cursor:"pointer"}}>
+              <img src={g.url} alt={g.title} style={{width:"100%",height:"100%",objectFit:"cover"}} onError={e=>e.target.src="https://via.placeholder.com/150?text=IMG"}/>
+              <div className="g-prev-overlay" style={{position:"absolute",inset:0,background:"rgba(0,0,0,0.5)",display:"flex",alignItems:"flex-end",padding:"8px",opacity:0,transition:"opacity 0.2s",fontSize:"11px",fontWeight:600}}>{g.title}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ProfilePage({data,setData,editProfile,setEditProfile}){
+  const [form,setForm]=useState({...data.profile});
+  if(!data.profile)return null;
+  const p=data.profile;
+  const save=()=>{setData({...data,profile:form});setEditProfile(false);};
+  return(
+    <div style={{paddingTop:"24px"}} className="fade-in">
+      <div style={{background:"#0f0f18",border:"1px solid rgba(255,255,255,0.06)",borderRadius:"20px",overflow:"hidden"}}>
+        <div style={{height:"140px",background:"linear-gradient(135deg,#7c3aed,#2563eb)",position:"relative"}}>
+          <div style={{position:"absolute",bottom:"-40px",left:"32px"}}>
+            <div style={{width:"80px",height:"80px",borderRadius:"50%",background:"linear-gradient(135deg,#a78bfa,#60a5fa)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:"34px",border:"4px solid #0f0f18"}}>
+              {p.avatar?<img src={p.avatar} style={{width:"100%",height:"100%",objectFit:"cover",borderRadius:"50%"}}/>:"🧑‍💻"}
+            </div>
+          </div>
+        </div>
+        <div style={{padding:"56px 32px 32px"}}>
+          {!editProfile?(
+            <>
+              <h2 style={{fontSize:"24px",fontWeight:800,marginBottom:"4px"}}>{p.name}</h2>
+              <p style={{color:"#a78bfa",fontSize:"13px",marginBottom:"16px",textTransform:"uppercase",letterSpacing:"1px"}}>{p.title}</p>
+              <p style={{color:"#aaa",lineHeight:"1.8",marginBottom:"24px",fontSize:"15px"}}>{p.bio}</p>
+              <div style={{display:"grid",gap:"16px",marginBottom:"24px"}}>
+                {[{icon:"📧",label:"ইমেইল",val:p.email},{icon:"📱",label:"ফোন",val:p.phone},{icon:"📍",label:"অবস্থান",val:p.location}].map((item,i)=>(
+                  <div key={i} style={{display:"flex",alignItems:"center",gap:"12px"}}>
+                    <span style={{fontSize:"20px",width:"36px",textAlign:"center"}}>{item.icon}</span>
+                    <div><div style={{fontSize:"11px",color:"#555",textTransform:"uppercase",letterSpacing:"0.5px"}}>{item.label}</div><div style={{fontSize:"14px",color:"#ccc"}}>{item.val}</div></div>
+                  </div>
+                ))}
+              </div>
+              <div style={{display:"flex",gap:"10px",flexWrap:"wrap",marginBottom:"24px"}}>
+                {Object.entries(p.social||{}).map(([k,v])=><a key={k} href={v} className="social-link" style={{padding:"6px 16px",background:"rgba(255,255,255,0.04)",border:"1px solid rgba(255,255,255,0.1)",borderRadius:"20px",color:"#ccc",textDecoration:"none",fontSize:"13px",textTransform:"capitalize",transition:"all 0.2s"}}>{k}</a>)}
+              </div>
+              <button className="btn-primary" onClick={()=>{setForm({...p});setEditProfile(true);}} style={{padding:"10px 24px",background:"linear-gradient(135deg,#7c3aed,#6d28d9)",border:"none",borderRadius:"10px",color:"#fff",cursor:"pointer",fontSize:"14px",fontWeight:600,transition:"all 0.2s"}}>✎ প্রোফাইল সম্পাদনা</button>
+            </>
+          ):(
+            <div>
+              <h3 style={{fontSize:"18px",fontWeight:700,marginBottom:"20px"}}>প্রোফাইল সম্পাদনা</h3>
+              {[{k:"name",l:"নাম"},{k:"title",l:"পদবি"},{k:"email",l:"ইমেইল"},{k:"phone",l:"ফোন"},{k:"location",l:"অবস্থান"},{k:"avatar",l:"ছবির URL"}].map(f=>(
+                <div key={f.k} style={{marginBottom:"14px"}}>
+                  <label style={{display:"block",fontSize:"12px",color:"#666",marginBottom:"6px",textTransform:"uppercase",letterSpacing:"0.5px"}}>{f.l}</label>
+                  <input className="form-input" style={{width:"100%",background:"rgba(255,255,255,0.05)",border:"1px solid rgba(255,255,255,0.1)",borderRadius:"10px",padding:"10px 14px",color:"#e8e8f0",fontSize:"14px"}} value={form[f.k]||""} onChange={e=>setForm({...form,[f.k]:e.target.value})}/>
+                </div>
+              ))}
+              <div style={{marginBottom:"14px"}}>
+                <label style={{display:"block",fontSize:"12px",color:"#666",marginBottom:"6px",textTransform:"uppercase",letterSpacing:"0.5px"}}>পরিচয়</label>
+                <textarea className="form-input" style={{width:"100%",background:"rgba(255,255,255,0.05)",border:"1px solid rgba(255,255,255,0.1)",borderRadius:"10px",padding:"10px 14px",color:"#e8e8f0",fontSize:"14px",minHeight:"100px",resize:"vertical"}} value={form.bio||""} onChange={e=>setForm({...form,bio:e.target.value})}/>
+              </div>
+              <div style={{display:"flex",gap:"10px",marginTop:"20px"}}>
+                <button className="btn-primary" onClick={save} style={{padding:"10px 24px",background:"linear-gradient(135deg,#7c3aed,#6d28d9)",border:"none",borderRadius:"10px",color:"#fff",cursor:"pointer",fontSize:"14px",fontWeight:600,transition:"all 0.2s"}}>✓ সংরক্ষণ</button>
+                <button onClick={()=>setEditProfile(false)} style={{padding:"10px 24px",background:"transparent",border:"1px solid rgba(255,255,255,0.1)",borderRadius:"10px",color:"#888",cursor:"pointer",fontSize:"14px"}}>বাতিল</button>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function BlogPage({data,setData,selectedBlog,setSelectedBlog,showForm,setShowForm}){
+  const blogs=data.blogs;
+  const [form,setForm]=useState({title:"",content:"",date:new Date().toISOString().split("T")[0],tags:"",coverColor:"#7c3aed"});
+  const [editId,setEditId]=useState(null);
+  const inp=s=>({width:"100%",background:"rgba(255,255,255,0.05)",border:"1px solid rgba(255,255,255,0.1)",borderRadius:"10px",padding:"10px 14px",color:"#e8e8f0",fontSize:"14px",...s});
+  const submit=()=>{
+    const payload={...form,id:editId||Date.now(),tags:form.tags.split(",").map(t=>t.trim()).filter(Boolean)};
+    setData({...data,blogs:editId?blogs.map(b=>b.id===editId?payload:b):[payload,...blogs]});
+    setShowForm(false);setEditId(null);setForm({title:"",content:"",date:new Date().toISOString().split("T")[0],tags:"",coverColor:"#7c3aed"});
+  };
+  const del=id=>{setData({...data,blogs:blogs.filter(b=>b.id!==id)});if(selectedBlog?.id===id)setSelectedBlog(null);};
+  if(selectedBlog)return(
+    <div style={{paddingTop:"24px"}} className="fade-in">
+      <button onClick={()=>setSelectedBlog(null)} style={{background:"transparent",border:"none",color:"#a78bfa",cursor:"pointer",fontSize:"14px",marginBottom:"16px",padding:0}}>← ফিরে যান</button>
+      <div style={{background:"#0f0f18",border:"1px solid rgba(255,255,255,0.06)",borderRadius:"16px",overflow:"hidden"}}>
+        <div style={{height:"160px",background:selectedBlog.coverColor||"#7c3aed"}}/>
+        <div style={{padding:"32px"}}>
+          <div style={{display:"flex",gap:"8px",alignItems:"center",flexWrap:"wrap",marginBottom:"12px"}}>
+            <span style={{fontSize:"12px",color:"#555"}}>{selectedBlog.date}</span>
+            {selectedBlog.tags?.map((t,i)=><span key={i} style={{fontSize:"11px",padding:"2px 8px",background:"rgba(167,139,250,0.15)",color:"#a78bfa",borderRadius:"20px"}}>{t}</span>)}
+          </div>
+          <h1 style={{fontSize:"26px",fontWeight:800,marginBottom:"20px"}}>{selectedBlog.title}</h1>
+          <div style={{fontSize:"15px",color:"#bbb",lineHeight:"2",whiteSpace:"pre-wrap"}}>{selectedBlog.content}</div>
+        </div>
+      </div>
+    </div>
+  );
+  return(
+    <div style={{paddingTop:"24px"}} className="fade-in">
+      <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:"20px"}}>
+        <h2 style={{fontWeight:800,fontSize:"22px"}}>ব্লগ পোস্টসমূহ</h2>
+        <button className="btn-primary" onClick={()=>setShowForm(true)} style={{padding:"8px 18px",background:"linear-gradient(135deg,#7c3aed,#6d28d9)",border:"none",borderRadius:"10px",color:"#fff",cursor:"pointer",fontSize:"14px",fontWeight:600,transition:"all 0.2s"}}>+ নতুন পোস্ট</button>
+      </div>
+      {showForm&&(
+        <div className="fade-in" style={{background:"#0f0f18",border:"1px solid rgba(167,139,250,0.2)",borderRadius:"16px",padding:"24px",marginBottom:"24px"}}>
+          <h3 style={{fontSize:"18px",fontWeight:700,marginBottom:"20px"}}>{editId?"পোস্ট সম্পাদনা":"নতুন ব্লগ পোস্ট"}</h3>
+          {[{k:"title",l:"শিরোনাম",ph:"শিরোনাম লিখুন..."},{k:"tags",l:"ট্যাগ (কমা দিয়ে)",ph:"জীবন, প্রযুক্তি..."}].map(f=>(
+            <div key={f.k} style={{marginBottom:"14px"}}><label style={{display:"block",fontSize:"12px",color:"#666",marginBottom:"6px",textTransform:"uppercase",letterSpacing:"0.5px"}}>{f.l}</label><input className="form-input" style={inp()} value={form[f.k]} onChange={e=>setForm({...form,[f.k]:e.target.value})} placeholder={f.ph}/></div>
+          ))}
+          <div style={{marginBottom:"14px"}}><label style={{display:"block",fontSize:"12px",color:"#666",marginBottom:"6px",textTransform:"uppercase",letterSpacing:"0.5px"}}>বিষয়বস্তু</label><textarea className="form-input" style={inp({minHeight:"130px",resize:"vertical"})} value={form.content} onChange={e=>setForm({...form,content:e.target.value})} placeholder="আপনার ভাবনা লিখুন..."/></div>
+          <div style={{display:"flex",gap:"12px",marginBottom:"14px"}}>
+            <div style={{flex:1}}><label style={{display:"block",fontSize:"12px",color:"#666",marginBottom:"6px",textTransform:"uppercase",letterSpacing:"0.5px"}}>তারিখ</label><input type="date" className="form-input" style={inp()} value={form.date} onChange={e=>setForm({...form,date:e.target.value})}/></div>
+          </div>
+          <div style={{marginBottom:"14px"}}><label style={{display:"block",fontSize:"12px",color:"#666",marginBottom:"8px",textTransform:"uppercase",letterSpacing:"0.5px"}}>কভার রং</label><div style={{display:"flex",gap:"8px",flexWrap:"wrap"}}>{COLORS.map(c=><button key={c} onClick={()=>setForm({...form,coverColor:c})} style={{width:"32px",height:"32px",borderRadius:"50%",background:c,border:form.coverColor===c?"3px solid #fff":"3px solid transparent",cursor:"pointer",outline:form.coverColor===c?"2px solid "+c:"none",transition:"all 0.2s"}}/>)}</div></div>
+          <div style={{display:"flex",gap:"10px",marginTop:"16px"}}>
+            <button className="btn-primary" onClick={submit} style={{padding:"10px 24px",background:"linear-gradient(135deg,#7c3aed,#6d28d9)",border:"none",borderRadius:"10px",color:"#fff",cursor:"pointer",fontSize:"14px",fontWeight:600,transition:"all 0.2s"}}>✓ প্রকাশ করুন</button>
+            <button onClick={()=>{setShowForm(false);setEditId(null);}} style={{padding:"10px 24px",background:"transparent",border:"1px solid rgba(255,255,255,0.1)",borderRadius:"10px",color:"#888",cursor:"pointer",fontSize:"14px"}}>বাতিল</button>
+          </div>
+        </div>
+      )}
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(280px,1fr))",gap:"16px"}}>
+        {blogs.map(b=>(
+          <div key={b.id} className="blog-card" style={{background:"#0f0f18",border:"1px solid rgba(255,255,255,0.06)",borderRadius:"16px",overflow:"hidden",transition:"transform 0.2s,border-color 0.2s,box-shadow 0.2s"}}>
+            <div style={{height:"80px",background:b.coverColor||"#7c3aed"}}/>
+            <div style={{padding:"16px"}}>
+              <div style={{display:"flex",gap:"8px",alignItems:"center",flexWrap:"wrap",marginBottom:"8px"}}>
+                <span style={{fontSize:"11px",color:"#555"}}>{b.date}</span>
+                {b.tags?.map((t,i)=><span key={i} style={{fontSize:"11px",padding:"2px 8px",background:"rgba(167,139,250,0.15)",color:"#a78bfa",borderRadius:"20px"}}>{t}</span>)}
+              </div>
+              <h3 style={{fontWeight:700,fontSize:"15px",marginBottom:"8px"}}>{b.title}</h3>
+              <p style={{fontSize:"13px",color:"#777",lineHeight:"1.6",marginBottom:"14px"}}>{b.content?.substring(0,100)}...</p>
+              <div style={{display:"flex",gap:"8px",alignItems:"center"}}>
+                <button onClick={()=>setSelectedBlog(b)} style={{flex:1,padding:"6px 12px",background:"transparent",border:"1px solid rgba(255,255,255,0.1)",borderRadius:"8px",color:"#a78bfa",cursor:"pointer",fontSize:"13px"}}>পড়ুন →</button>
+                <button className="icon-btn" onClick={()=>{setForm({...b,tags:b.tags?.join(", ")||""});setEditId(b.id);setShowForm(true);}} style={{width:"30px",height:"30px",display:"flex",alignItems:"center",justifyContent:"center",background:"rgba(255,255,255,0.04)",border:"none",borderRadius:"8px",color:"#888",cursor:"pointer",fontSize:"14px",transition:"all 0.2s"}}>✎</button>
+                <button className="icon-btn" onClick={()=>del(b.id)} style={{width:"30px",height:"30px",display:"flex",alignItems:"center",justifyContent:"center",background:"rgba(255,107,107,0.08)",border:"none",borderRadius:"8px",color:"#ff6b6b",cursor:"pointer",fontSize:"14px",transition:"all 0.2s"}}>✕</button>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function GalleryPage({data,setData,lightbox,setLightbox,showForm,setShowForm}){
+  const gallery=data.gallery;
+  const [form,setForm]=useState({title:"",url:"",description:"",date:new Date().toISOString().split("T")[0]});
+  const add=()=>{setData({...data,gallery:[...gallery,{...form,id:Date.now()}]});setShowForm(false);setForm({title:"",url:"",description:"",date:new Date().toISOString().split("T")[0]});};
+  const del=id=>setData({...data,gallery:gallery.filter(g=>g.id!==id)});
+  const inp={width:"100%",background:"rgba(255,255,255,0.05)",border:"1px solid rgba(255,255,255,0.1)",borderRadius:"10px",padding:"10px 14px",color:"#e8e8f0",fontSize:"14px"};
+  return(
+    <div style={{paddingTop:"24px"}} className="fade-in">
+      <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:"20px"}}>
+        <h2 style={{fontWeight:800,fontSize:"22px"}}>ফটো গ্যালারি</h2>
+        <button className="btn-primary" onClick={()=>setShowForm(true)} style={{padding:"8px 18px",background:"linear-gradient(135deg,#7c3aed,#6d28d9)",border:"none",borderRadius:"10px",color:"#fff",cursor:"pointer",fontSize:"14px",fontWeight:600,transition:"all 0.2s"}}>+ ছবি যোগ করুন</button>
+      </div>
+      {showForm&&(
+        <div className="fade-in" style={{background:"#0f0f18",border:"1px solid rgba(167,139,250,0.2)",borderRadius:"16px",padding:"24px",marginBottom:"24px"}}>
+          <h3 style={{fontSize:"18px",fontWeight:700,marginBottom:"20px"}}>নতুন ছবি</h3>
+          {[{k:"title",l:"শিরোনাম",ph:"ছবির নাম..."},{k:"url",l:"ছবির URL",ph:"https://..."},{k:"description",l:"বিবরণ",ph:"ছবি সম্পর্কে..."}].map(f=>(
+            <div key={f.k} style={{marginBottom:"14px"}}><label style={{display:"block",fontSize:"12px",color:"#666",marginBottom:"6px",textTransform:"uppercase",letterSpacing:"0.5px"}}>{f.l}</label><input className="form-input" style={inp} value={form[f.k]} onChange={e=>setForm({...form,[f.k]:e.target.value})} placeholder={f.ph}/></div>
+          ))}
+          <div style={{display:"flex",gap:"10px",marginTop:"16px"}}>
+            <button className="btn-primary" onClick={add} style={{padding:"10px 24px",background:"linear-gradient(135deg,#7c3aed,#6d28d9)",border:"none",borderRadius:"10px",color:"#fff",cursor:"pointer",fontSize:"14px",fontWeight:600,transition:"all 0.2s"}}>✓ যোগ করুন</button>
+            <button onClick={()=>setShowForm(false)} style={{padding:"10px 24px",background:"transparent",border:"1px solid rgba(255,255,255,0.1)",borderRadius:"10px",color:"#888",cursor:"pointer",fontSize:"14px"}}>বাতিল</button>
+          </div>
+        </div>
+      )}
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(200px,1fr))",gap:"12px"}}>
+        {gallery.map(g=>(
+          <div key={g.id} className="gallery-item" style={{position:"relative",borderRadius:"12px",overflow:"hidden",aspectRatio:"1",background:"#0f0f18",cursor:"pointer"}}>
+            <img src={g.url} alt={g.title} style={{width:"100%",height:"100%",objectFit:"cover"}} onClick={()=>setLightbox(g)} onError={e=>e.target.src="https://via.placeholder.com/300x200?text=No+Image"}/>
+            <div className="g-overlay" style={{position:"absolute",bottom:0,left:0,right:0,background:"linear-gradient(transparent,rgba(0,0,0,0.85))",padding:"12px",display:"flex",alignItems:"center",justifyContent:"space-between",opacity:0,transition:"opacity 0.25s"}}>
+              <span style={{fontSize:"12px",fontWeight:600}}>{g.title}</span>
+              <button onClick={(e)=>{e.stopPropagation();del(g.id);}} style={{background:"rgba(255,107,107,0.25)",border:"none",color:"#ff6b6b",cursor:"pointer",borderRadius:"6px",width:"24px",height:"24px",display:"flex",alignItems:"center",justifyContent:"center",fontSize:"12px"}}>✕</button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function UpdatesPage({data,setData,showForm,setShowForm}){
+  const updates=data.updates;
+  const [form,setForm]=useState({date:new Date().toISOString().split("T")[0],tasks:[{text:"",done:false}],mood:"😊",note:""});
+  const addTask=()=>setForm({...form,tasks:[...form.tasks,{text:"",done:false}]});
+  const updTask=(i,k,v)=>{const t=[...form.tasks];t[i]={...t[i],[k]:v};setForm({...form,tasks:t});};
+  const submit=()=>{const payload={...form,id:Date.now(),tasks:form.tasks.filter(t=>t.text.trim())};setData({...data,updates:[payload,...updates]});setShowForm(false);setForm({date:new Date().toISOString().split("T")[0],tasks:[{text:"",done:false}],mood:"😊",note:""});};
+  const toggle=(uid,ti)=>{const u=updates.find(x=>x.id===uid);if(!u)return;const tasks=u.tasks.map((t,i)=>i===ti?{...t,done:!t.done}:t);setData({...data,updates:updates.map(x=>x.id===uid?{...x,tasks}:x)});};
+  const del=id=>setData({...data,updates:updates.filter(u=>u.id!==id)});
+  const inp={width:"100%",background:"rgba(255,255,255,0.05)",border:"1px solid rgba(255,255,255,0.1)",borderRadius:"10px",padding:"10px 14px",color:"#e8e8f0",fontSize:"14px"};
+  return(
+    <div style={{paddingTop:"24px"}} className="fade-in">
+      <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:"20px"}}>
+        <h2 style={{fontWeight:800,fontSize:"22px"}}>দৈনিক আপডেট</h2>
+        <button className="btn-primary" onClick={()=>setShowForm(true)} style={{padding:"8px 18px",background:"linear-gradient(135deg,#7c3aed,#6d28d9)",border:"none",borderRadius:"10px",color:"#fff",cursor:"pointer",fontSize:"14px",fontWeight:600,transition:"all 0.2s"}}>+ আজকের আপডেট</button>
+      </div>
+      {showForm&&(
+        <div className="fade-in" style={{background:"#0f0f18",border:"1px solid rgba(167,139,250,0.2)",borderRadius:"16px",padding:"24px",marginBottom:"24px"}}>
+          <h3 style={{fontSize:"18px",fontWeight:700,marginBottom:"20px"}}>নতুন আপডেট</h3>
+          <div style={{marginBottom:"14px"}}><label style={{display:"block",fontSize:"12px",color:"#666",marginBottom:"6px",textTransform:"uppercase",letterSpacing:"0.5px"}}>তারিখ</label><input type="date" className="form-input" style={inp} value={form.date} onChange={e=>setForm({...form,date:e.target.value})}/></div>
+          <div style={{marginBottom:"14px"}}><label style={{display:"block",fontSize:"12px",color:"#666",marginBottom:"8px",textTransform:"uppercase",letterSpacing:"0.5px"}}>মেজাজ</label><div style={{display:"flex",gap:"8px",flexWrap:"wrap"}}>{MOODS.map(m=><button key={m} onClick={()=>setForm({...form,mood:m})} style={{fontSize:"24px",padding:"6px 8px",background:form.mood===m?"rgba(167,139,250,0.15)":"transparent",border:form.mood===m?"1px solid rgba(167,139,250,0.4)":"1px solid transparent",cursor:"pointer",borderRadius:"8px",transition:"all 0.2s"}}>{m}</button>)}</div></div>
+          <div style={{marginBottom:"14px"}}>
+            <label style={{display:"block",fontSize:"12px",color:"#666",marginBottom:"8px",textTransform:"uppercase",letterSpacing:"0.5px"}}>কাজের তালিকা</label>
+            {form.tasks.map((t,i)=>(
+              <div key={i} style={{display:"flex",gap:"8px",marginBottom:"8px",alignItems:"center"}}>
+                <input type="checkbox" checked={t.done} onChange={e=>updTask(i,"done",e.target.checked)} style={{width:"16px",height:"16px",accentColor:"#a78bfa",flexShrink:0}}/>
+                <input className="form-input" style={{...inp,flex:1}} value={t.text} onChange={e=>updTask(i,"text",e.target.value)} placeholder={`কাজ ${i+1}...`}/>
+                <button onClick={()=>setForm({...form,tasks:form.tasks.filter((_,x)=>x!==i)})} style={{background:"transparent",border:"none",color:"#ff6b6b",cursor:"pointer",fontSize:"16px",padding:"0 4px"}}>✕</button>
+              </div>
+            ))}
+            <button onClick={addTask} style={{background:"transparent",border:"1px dashed rgba(255,255,255,0.12)",borderRadius:"8px",color:"#777",cursor:"pointer",fontSize:"13px",padding:"6px 14px",marginTop:"4px"}}>+ কাজ যোগ করুন</button>
+          </div>
+          <div style={{marginBottom:"14px"}}><label style={{display:"block",fontSize:"12px",color:"#666",marginBottom:"6px",textTransform:"uppercase",letterSpacing:"0.5px"}}>নোট</label><textarea className="form-input" style={{...inp,minHeight:"80px",resize:"vertical"}} value={form.note} onChange={e=>setForm({...form,note:e.target.value})} placeholder="আজকের দিন সম্পর্কে..."/></div>
+          <div style={{display:"flex",gap:"10px",marginTop:"16px"}}>
+            <button className="btn-primary" onClick={submit} style={{padding:"10px 24px",background:"linear-gradient(135deg,#7c3aed,#6d28d9)",border:"none",borderRadius:"10px",color:"#fff",cursor:"pointer",fontSize:"14px",fontWeight:600,transition:"all 0.2s"}}>✓ সংরক্ষণ</button>
+            <button onClick={()=>setShowForm(false)} style={{padding:"10px 24px",background:"transparent",border:"1px solid rgba(255,255,255,0.1)",borderRadius:"10px",color:"#888",cursor:"pointer",fontSize:"14px"}}>বাতিল</button>
+          </div>
+        </div>
+      )}
+      <div style={{display:"flex",flexDirection:"column",gap:"16px"}}>
+        {updates.map((u,idx)=>{
+          const done=u.tasks?.filter(t=>t.done).length||0;
+          const total=u.tasks?.length||0;
+          const pct=total?Math.round((done/total)*100):0;
+          return(
+            <div key={u.id} style={{display:"flex",gap:"16px",position:"relative"}}>
+              {idx<updates.length-1&&<div style={{position:"absolute",left:"22px",top:"50px",bottom:"-16px",width:"2px",background:"rgba(167,139,250,0.1)"}}/>}
+              <div style={{width:"44px",height:"44px",background:"rgba(167,139,250,0.08)",borderRadius:"50%",display:"flex",alignItems:"center",justifyContent:"center",fontSize:"22px",flexShrink:0,border:"2px solid rgba(167,139,250,0.15)"}}>{u.mood}</div>
+              <div style={{flex:1,background:"#0f0f18",border:"1px solid rgba(255,255,255,0.06)",borderRadius:"14px",padding:"16px"}}>
+                <div style={{display:"flex",alignItems:"center",gap:"10px",marginBottom:"12px"}}>
+                  <span style={{fontWeight:600,fontSize:"14px",color:"#a78bfa"}}>{u.date}</span>
+                  <div style={{flex:1,height:"4px",background:"rgba(255,255,255,0.05)",borderRadius:"2px",overflow:"hidden"}}>
+                    <div style={{height:"100%",background:"linear-gradient(90deg,#7c3aed,#a78bfa)",borderRadius:"2px",width:pct+"%",transition:"width 0.5s"}}/>
+                  </div>
+                  <span style={{fontSize:"12px",color:"#555",minWidth:"30px",textAlign:"right"}}>{pct}%</span>
+                  <button className="icon-btn" onClick={()=>del(u.id)} style={{width:"28px",height:"28px",display:"flex",alignItems:"center",justifyContent:"center",background:"rgba(255,107,107,0.08)",border:"none",borderRadius:"7px",color:"#ff6b6b",cursor:"pointer",fontSize:"13px",transition:"all 0.2s"}}>✕</button>
+                </div>
+                {u.tasks?.map((t,i)=>(
+                  <div key={i} onClick={()=>toggle(u.id,i)} style={{display:"flex",alignItems:"center",gap:"8px",padding:"6px 0",cursor:"pointer"}}>
+                    <span style={{fontSize:"12px",color:t.done?"#a78bfa":"#444",width:"16px",transition:"color 0.2s"}}>{t.done?"✓":"○"}</span>
+                    <span style={{fontSize:"13px",color:"#ccc",textDecoration:t.done?"line-through":"none",opacity:t.done?0.5:1,transition:"all 0.2s"}}>{t.text}</span>
+                  </div>
+                ))}
+                {u.note&&<p style={{fontStyle:"italic",color:"#666",fontSize:"13px",marginTop:"10px",borderTop:"1px solid rgba(255,255,255,0.05)",paddingTop:"10px"}}>"{u.note}"</p>}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>

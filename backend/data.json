@@ -1,0 +1,60 @@
+{
+  "profile": {
+    "name": "আপনার নাম",
+    "title": "Software Developer & Creative Thinker",
+    "bio": "আমি একজন passionate developer যিনি নতুন প্রযুক্তি শিখতে ভালোবাসেন। কোড লেখা, গান শোনা এবং নতুন জায়গা explore করা আমার শখ।",
+    "email": "email@example.com",
+    "phone": "+880 1XXXXXXXXX",
+    "location": "ঢাকা, বাংলাদেশ",
+    "avatar": null,
+    "social": {
+      "github": "https://github.com",
+      "linkedin": "https://linkedin.com",
+      "twitter": "https://twitter.com"
+    }
+  },
+  "blogs": [
+    {
+      "id": 1,
+      "title": "আমার প্রথম ব্লগ পোস্ট",
+      "content": "এটি আমার প্রথম ব্লগ পোস্ট। এখানে আমি আমার জীবনের গল্প, অভিজ্ঞতা এবং চিন্তাভাবনা শেয়ার করবো।",
+      "date": "2025-03-01",
+      "tags": [
+        "জীবন",
+        "অভিজ্ঞতা"
+      ],
+      "coverColor": "#667eea"
+    }
+  ],
+  "gallery": [
+    {
+      "id": 1,
+      "title": "প্রথম ছবি",
+      "description": "একটি স্মরণীয় মুহূর্ত",
+      "url": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500",
+      "date": "2025-03-01"
+    }
+  ],
+  "dailyUpdates": [
+    {
+      "id": 1,
+      "date": "2025-03-05",
+      "tasks": [
+        {
+          "text": "নতুন প্রজেক্ট শুরু করলাম",
+          "done": true
+        },
+        {
+          "text": "React শিখলাম",
+          "done": true
+        },
+        {
+          "text": "ব্যায়াম করলাম",
+          "done": false
+        }
+      ],
+      "mood": "😊",
+      "note": "আজকে একটি দারুণ দিন ছিল!"
+    }
+  ]
+}
